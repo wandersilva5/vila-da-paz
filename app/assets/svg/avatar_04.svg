@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Avatar Martelo</title>
+  <!-- PLACEHOLDER: avatar_04 -->
+  
+      <circle cx="128" cy="128" r="124" fill="#12222A" stroke="#1C3440" stroke-width="8"/>
+      <circle cx="128" cy="128" r="106" fill="#0B1418" stroke="#D99A3D" stroke-width="2" opacity="0.6"/>
+      <rect x="82" y="76" width="92" height="36" rx="6" fill="#E8E1D0"/><line x1="128" y1="112" x2="128" y2="192" stroke="#D99A3D" stroke-width="14" stroke-linecap="round"/>
+      
+</svg>

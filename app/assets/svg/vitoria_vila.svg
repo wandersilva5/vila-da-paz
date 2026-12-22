@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>vitoria_vila</title>
+  <!-- PLACEHOLDER: vitoria_vila -->
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1C3440"/>
+      <stop offset="65%" stop-color="#D99A3D"/>
+      <stop offset="100%" stop-color="#0B1418"/>
+    </linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1C3440" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8E1D0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1418" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="70%">
+      <stop offset="55%" stop-color="#0B1418" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#04080A" stop-opacity="0.85"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx="540" cy="420" r="92" fill="#D99A3D" opacity="0.9"/>
+  <circle cx="570" cy="404" r="84" fill="#1C3440"/>
+  <path d="M0 1075 L220 845 L470 1018 L760 806 L1080 1056 L1080 1920 L0 1920 Z" fill="#12222A"/>
+  
+  <g fill="#0B1418">
+    <rect x="485" y="830" width="110" height="430"/>
+    <polygon points="472,830 540,680 608,830"/>
+    <rect x="535" y="635" width="10" height="50" fill="#E8E1D0" opacity="0.6"/>
+    <rect x="520" y="652" width="40" height="8" fill="#E8E1D0" opacity="0.6"/>
+    <path d="M524 920 A16 24 0 0 1 556 920 L556 970 L524 970 Z" fill="#D99A3D" opacity="0.75"/>
+  </g>
+  <g fill="#0B1418">
+    <polygon points="40,1280 40,1060 145,980 250,1060 250,1280"/>
+    <polygon points="270,1280 270,1090 375,1020 480,1090 480,1280"/>
+    <polygon points="620,1280 620,1040 725,960 830,1040 830,1280"/>
+    <polygon points="850,1280 850,1080 960,1005 1050,1080 1050,1280"/>
+  </g>
+    <!-- Abandoned cloak & curved knife on cobblestones -->
+    <path d="M360 1560 Q520 1470 720 1560 Q640 1630 420 1610 Z" fill="#0B1418"/>
+    <path d="M560 1530 Q630 1515 680 1565 Q610 1565 560 1530 Z" fill="#E8E1D0"/>
+    
+  <ellipse cx="378" cy="1306" rx="594" ry="90" fill="#E8E1D0" opacity="0.08"/>
+  <ellipse cx="778" cy="1459" rx="540" ry="110" fill="#E8E1D0" opacity="0.07"/>
+  <rect y="998" width="1080" height="922" fill="url(#fog)"/>
+  <rect width="1080" height="1920" fill="url(#vignette)"/>
+</svg>

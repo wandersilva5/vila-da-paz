@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Avatar Trigo</title>
+  <!-- PLACEHOLDER: avatar_03 -->
+  
+      <circle cx="128" cy="128" r="124" fill="#12222A" stroke="#1C3440" stroke-width="8"/>
+      <circle cx="128" cy="128" r="106" fill="#0B1418" stroke="#D99A3D" stroke-width="2" opacity="0.6"/>
+      <line x1="128" y1="194" x2="128" y2="74" stroke="#D99A3D" stroke-width="7"/><ellipse cx="104" cy="100" rx="16" ry="9" fill="#D99A3D"/><ellipse cx="152" cy="118" rx="16" ry="9" fill="#D99A3D"/><ellipse cx="104" cy="138" rx="16" ry="9" fill="#D99A3D"/><ellipse cx="152" cy="156" rx="16" ry="9" fill="#D99A3D"/>
+      
+</svg>

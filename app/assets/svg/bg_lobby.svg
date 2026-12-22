@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>bg_lobby</title>
+  <!-- PLACEHOLDER: bg_lobby -->
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1418"/>
+      <stop offset="65%" stop-color="#12222A"/>
+      <stop offset="100%" stop-color="#0B1418"/>
+    </linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1C3440" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8E1D0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1418" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="70%">
+      <stop offset="55%" stop-color="#0B1418" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#04080A" stop-opacity="0.85"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx="860" cy="260" r="92" fill="#E8E1D0" opacity="0.9"/>
+  <circle cx="890" cy="244" r="84" fill="#0B1418"/>
+  <path d="M0 1075 L220 845 L470 1018 L760 806 L1080 1056 L1080 1920 L0 1920 Z" fill="#12222A"/>
+  
+    <rect x="80" y="360" width="920" height="1220" rx="24" fill="#12222A" stroke="#1C3440" stroke-width="6"/>
+    <!-- Tavern fireplace -->
+    <path d="M360 1120 L360 760 Q540 620 720 760 L720 1120 Z" fill="#0B1418"/>
+    <path d="M440 1110 Q500 940 540 880 Q580 950 640 1110 Z" fill="#D99A3D" opacity="0.72"/>
+    <path d="M480 1110 Q540 980 600 1110 Z" fill="#8E2C2C" opacity="0.55"/>
+    <!-- Hanging lanterns -->
+    <line x1="250" y1="360" x2="250" y2="540" stroke="#E8E1D0" stroke-width="3" opacity="0.5"/>
+    <circle cx="250" cy="570" r="32" fill="#D99A3D" opacity="0.75"/>
+    <line x1="830" y1="360" x2="830" y2="540" stroke="#E8E1D0" stroke-width="3" opacity="0.5"/>
+    <circle cx="830" cy="570" r="32" fill="#D99A3D" opacity="0.75"/>
+    <!-- Long wooden table -->
+    <polygon points="180,1480 280,1240 800,1240 900,1480" fill="#1C3440"/>
+    <rect x="180" y="1480" width="720" height="36" fill="#0B1418"/>
+    <!-- Raven feather on table -->
+    <path d="M480 1360 Q540 1320 610 1345 Q555 1375 480 1360 Z" fill="#0B1418"/>
+    
+  <ellipse cx="378" cy="1306" rx="594" ry="90" fill="#E8E1D0" opacity="0.08"/>
+  <ellipse cx="778" cy="1459" rx="540" ry="110" fill="#E8E1D0" opacity="0.07"/>
+  <rect y="998" width="1080" height="922" fill="url(#fog)"/>
+  <rect width="1080" height="1920" fill="url(#vignette)"/>
+</svg>

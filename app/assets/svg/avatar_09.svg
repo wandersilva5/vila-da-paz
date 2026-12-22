@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Avatar Machado</title>
+  <!-- PLACEHOLDER: avatar_09 -->
+  
+      <circle cx="128" cy="128" r="124" fill="#12222A" stroke="#1C3440" stroke-width="8"/>
+      <circle cx="128" cy="128" r="106" fill="#0B1418" stroke="#D99A3D" stroke-width="2" opacity="0.6"/>
+      <line x1="92" y1="188" x2="162" y2="74" stroke="#D99A3D" stroke-width="12" stroke-linecap="round"/><path d="M134 74 L184 92 L162 132 L122 102 Z" fill="#E8E1D0"/>
+      
+</svg>

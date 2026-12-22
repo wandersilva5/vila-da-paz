@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>amanhecer_vazio</title>
+  <!-- PLACEHOLDER: amanhecer_vazio -->
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#12222A"/>
+      <stop offset="65%" stop-color="#1C3440"/>
+      <stop offset="100%" stop-color="#0B1418"/>
+    </linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1C3440" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8E1D0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1418" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="70%">
+      <stop offset="55%" stop-color="#0B1418" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#04080A" stop-opacity="0.85"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx="820" cy="280" r="92" fill="#E8E1D0" opacity="0.9"/>
+  <circle cx="850" cy="264" r="84" fill="#12222A"/>
+  <path d="M0 1075 L220 845 L470 1018 L760 806 L1080 1056 L1080 1920 L0 1920 Z" fill="#12222A"/>
+  
+  <g fill="#0B1418">
+    <polygon points="40,1360 40,1140 145,1060 250,1140 250,1360"/>
+    <polygon points="270,1360 270,1170 375,1100 480,1170 480,1360"/>
+    <polygon points="620,1360 620,1120 725,1040 830,1120 830,1360"/>
+    <polygon points="850,1360 850,1160 960,1085 1050,1160 1050,1360"/>
+  </g>
+    <!-- Wooden fence + rooster silhouette -->
+    <rect x="120" y="1380" width="840" height="16" fill="#0B1418"/>
+    <path d="M740 1380 L740 1310 Q770 1275 795 1300 L820 1295 L805 1320 Q810 1355 775 1380 Z" fill="#0B1418"/>
+    <!-- Hidden knife under windowsill -->
+    <rect x="280" y="1160" width="120" height="18" fill="#1C3440"/>
+    <path d="M300 1185 L385 1185 L360 1205 Z" fill="#E8E1D0" opacity="0.7"/>
+    
+  <ellipse cx="378" cy="1306" rx="594" ry="90" fill="#E8E1D0" opacity="0.08"/>
+  <ellipse cx="778" cy="1459" rx="540" ry="110" fill="#E8E1D0" opacity="0.07"/>
+  <rect y="998" width="1080" height="922" fill="url(#fog)"/>
+  <rect width="1080" height="1920" fill="url(#vignette)"/>
+</svg>

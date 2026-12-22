@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>amanhecer_vitima</title>
+  <!-- PLACEHOLDER: amanhecer_vitima -->
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#12222A"/>
+      <stop offset="65%" stop-color="#1C3440"/>
+      <stop offset="100%" stop-color="#0B1418"/>
+    </linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1C3440" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8E1D0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1418" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="70%">
+      <stop offset="55%" stop-color="#0B1418" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#04080A" stop-opacity="0.85"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx="240" cy="260" r="92" fill="#E8E1D0" opacity="0.9"/>
+  <circle cx="270" cy="244" r="84" fill="#12222A"/>
+  <path d="M0 1075 L220 845 L470 1018 L760 806 L1080 1056 L1080 1920 L0 1920 Z" fill="#12222A"/>
+  
+    <rect x="140" y="640" width="800" height="860" fill="#12222A"/>
+    <rect x="430" y="920" width="220" height="580" fill="#0B1418"/>
+    <!-- Spilled bread basket -->
+    <ellipse cx="380" cy="1540" rx="52" ry="30" fill="#D99A3D" opacity="0.72"/>
+    <circle cx="450" cy="1570" r="22" fill="#D99A3D" opacity="0.75"/>
+    <!-- Dark red stain -->
+    <ellipse cx="555" cy="1585" rx="68" ry="26" fill="#8E2C2C" opacity="0.88"/>
+    <circle cx="635" cy="1610" r="14" fill="#8E2C2C" opacity="0.82"/>
+    
+  <ellipse cx="378" cy="1306" rx="594" ry="90" fill="#E8E1D0" opacity="0.08"/>
+  <ellipse cx="778" cy="1459" rx="540" ry="110" fill="#E8E1D0" opacity="0.07"/>
+  <rect y="998" width="1080" height="922" fill="url(#fog)"/>
+  <rect width="1080" height="1920" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Avatar Frasco</title>
+  <!-- PLACEHOLDER: avatar_11 -->
+  
+      <circle cx="128" cy="128" r="124" fill="#12222A" stroke="#1C3440" stroke-width="8"/>
+      <circle cx="128" cy="128" r="106" fill="#0B1418" stroke="#D99A3D" stroke-width="2" opacity="0.6"/>
+      <rect x="112" y="68" width="32" height="24" rx="4" fill="#D99A3D"/><path d="M110 92 L78 168 Q128 190 178 168 L146 92 Z" fill="#4F8A6B"/>
+      
+</svg>

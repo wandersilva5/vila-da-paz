@@ -1,0 +1,34 @@
+# Node
+node_modules/
+server/dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# Environment / secrets
+.env
+.env.*
+app/android/key.properties
+app/android/*.jks
+app/android/app/*.jks
+
+# Flutter / Dart (app/.gitignore cobre o restante)
+app/.dart_tool/
+app/build/
+app/.flutter-plugins*
+app/android/.gradle/
+app/android/app/debug/
+app/android/app/profile/
+app/android/app/release/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Ferramentas locais de agentes
+.agents/
+
+# Fontes brutas das imagens geradas (ficam só localmente)
+art_src/

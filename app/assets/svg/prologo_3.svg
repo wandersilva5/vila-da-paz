@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>prologo_3</title>
+  <!-- PLACEHOLDER: prologo_3 -->
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1418"/>
+      <stop offset="65%" stop-color="#12222A"/>
+      <stop offset="100%" stop-color="#0B1418"/>
+    </linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1C3440" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8E1D0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1418" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="70%">
+      <stop offset="55%" stop-color="#0B1418" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#04080A" stop-opacity="0.85"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx="790" cy="250" r="92" fill="#E8E1D0" opacity="0.9"/>
+  <circle cx="820" cy="234" r="84" fill="#0B1418"/>
+  <path d="M0 1075 L220 845 L470 1018 L760 806 L1080 1056 L1080 1920 L0 1920 Z" fill="#12222A"/>
+  
+    <!-- Narrow alley walls -->
+    <polygon points="0,420 390,720 390,1650 0,1920" fill="#12222A"/>
+    <polygon points="1080,420 690,720 690,1650 1080,1920" fill="#12222A"/>
+    <!-- Lantern glow -->
+    <circle cx="380" cy="880" r="85" fill="#D99A3D" opacity="0.22"/>
+    <circle cx="380" cy="880" r="18" fill="#D99A3D"/>
+    <!-- Hooded silhouette -->
+    <path d="M460 1500 L485 1080 Q540 960 595 1080 L625 1500 Z" fill="#0B1418"/>
+    <circle cx="540" cy="1020" r="52" fill="#0B1418"/>
+    <!-- Curved knife -->
+    <path d="M615 1290 Q690 1340 655 1430 Q640 1360 615 1290 Z" fill="#E8E1D0" opacity="0.9"/>
+    
+  <ellipse cx="378" cy="1306" rx="594" ry="90" fill="#E8E1D0" opacity="0.08"/>
+  <ellipse cx="778" cy="1459" rx="540" ry="110" fill="#E8E1D0" opacity="0.07"/>
+  <rect y="998" width="1080" height="922" fill="url(#fog)"/>
+  <rect width="1080" height="1920" fill="url(#vignette)"/>
+</svg>

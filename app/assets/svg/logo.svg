@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Vila da Paz Emblem</title>
+  <!-- PLACEHOLDER: logo -->
+  
+    <rect width="512" height="512" fill="#0B1418"/>
+    <circle cx="256" cy="256" r="220" fill="#12222A" stroke="#D99A3D" stroke-width="5"/>
+    <circle cx="256" cy="256" r="196" fill="none" stroke="#E8E1D0" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.4"/>
+    <!-- Crescent moon -->
+    <circle cx="256" cy="116" r="30" fill="#D99A3D" opacity="0.88"/>
+    <circle cx="268" cy="110" r="26" fill="#12222A"/>
+    <!-- Split porcelain half-mask -->
+    <path d="M256 155 C195 155 156 205 156 266 C156 325 204 374 256 392 Z" fill="#E8E1D0" opacity="0.92"/>
+    <path d="M256 155 C317 155 356 205 356 266 C356 325 308 374 256 392 Z" fill="#1C3440" stroke="#E8E1D0" stroke-width="2"/>
+    <!-- Left eye: magnifying glass -->
+    <circle cx="212" cy="252" r="24" fill="#0B1418" stroke="#D99A3D" stroke-width="5"/>
+    <line x1="196" y1="268" x2="174" y2="294" stroke="#D99A3D" stroke-width="7" stroke-linecap="round"/>
+    <!-- Right side: curved assassin dagger -->
+    <path d="M294 205 Q324 250 288 326 Q280 272 294 205 Z" fill="#8E2C2C"/>
+    <rect x="276" y="322" width="24" height="7" rx="3" fill="#D99A3D"/>
+    <rect x="285" y="329" width="7" height="24" rx="2" fill="#D99A3D"/>
+    <!-- Crack line -->
+    <polyline points="256,155 251,215 262,265 252,320 256,392" fill="none" stroke="#0B1418" stroke-width="3.5"/>
+    <!-- Raven silhouette perched -->
+    <path d="M214 148 Q242 126 270 138 L294 128 L280 144 Q292 155 270 162 L226 162 Z" fill="#0B1418"/>
+    
+</svg>

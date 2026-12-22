@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>prologo_1</title>
+  <!-- PLACEHOLDER: prologo_1 -->
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#091115"/>
+      <stop offset="65%" stop-color="#1C3440"/>
+      <stop offset="100%" stop-color="#0B1418"/>
+    </linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1C3440" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8E1D0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1418" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="70%">
+      <stop offset="55%" stop-color="#0B1418" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#04080A" stop-opacity="0.85"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx="840" cy="260" r="92" fill="#E8E1D0" opacity="0.9"/>
+  <circle cx="870" cy="244" r="84" fill="#091115"/>
+  <path d="M0 1075 L220 845 L470 1018 L760 806 L1080 1056 L1080 1920 L0 1920 Z" fill="#12222A"/>
+  
+  <g fill="#0B1418">
+    <rect x="485" y="910" width="110" height="430"/>
+    <polygon points="472,910 540,760 608,910"/>
+    <rect x="535" y="715" width="10" height="50" fill="#E8E1D0" opacity="0.6"/>
+    <rect x="520" y="732" width="40" height="8" fill="#E8E1D0" opacity="0.6"/>
+    <path d="M524 1000 A16 24 0 0 1 556 1000 L556 1050 L524 1050 Z" fill="#D99A3D" opacity="0.75"/>
+  </g>
+  <g fill="#0B1418">
+    <polygon points="40,1360 40,1140 145,1060 250,1140 250,1360"/>
+    <polygon points="270,1360 270,1170 375,1100 480,1170 480,1360"/>
+    <polygon points="620,1360 620,1120 725,1040 830,1120 830,1360"/>
+    <polygon points="850,1360 850,1160 960,1085 1050,1160 1050,1360"/>
+  </g>
+    <!-- Warm lit windows + 1 dark -->
+    <rect x="125" y="1180" width="40" height="55" fill="#D99A3D" opacity="0.85"/>
+    <rect x="355" y="1210" width="40" height="50" fill="#D99A3D" opacity="0.85"/>
+    <rect x="705" y="1170" width="40" height="55" fill="#1C3440" opacity="0.9"/>
+    <rect x="935" y="1200" width="40" height="50" fill="#D99A3D" opacity="0.85"/>
+    <!-- Crows -->
+    <path d="M220 420 Q245 400 265 418 Q285 400 310 420" fill="none" stroke="#0B1418" stroke-width="6"/>
+    <path d="M680 340 Q700 325 718 338 Q736 325 756 340" fill="none" stroke="#0B1418" stroke-width="5"/>
+    
+  <ellipse cx="378" cy="1306" rx="594" ry="90" fill="#E8E1D0" opacity="0.08"/>
+  <ellipse cx="778" cy="1459" rx="540" ry="110" fill="#E8E1D0" opacity="0.07"/>
+  <rect y="998" width="1080" height="922" fill="url(#fog)"/>
+  <rect width="1080" height="1920" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>acusacao</title>
+  <!-- PLACEHOLDER: acusacao -->
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1418"/>
+      <stop offset="65%" stop-color="#1C3440"/>
+      <stop offset="100%" stop-color="#0B1418"/>
+    </linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1C3440" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8E1D0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1418" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="70%">
+      <stop offset="55%" stop-color="#0B1418" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#04080A" stop-opacity="0.85"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx="260" cy="240" r="92" fill="#E8E1D0" opacity="0.9"/>
+  <circle cx="290" cy="224" r="84" fill="#0B1418"/>
+  <path d="M0 1075 L220 845 L470 1018 L760 806 L1080 1056 L1080 1920 L0 1920 Z" fill="#12222A"/>
+  
+    <!-- Detective on left pointing across square -->
+    <path d="M180 1560 L220 1120 L310 1120 L350 1560 Z" fill="#0B1418"/>
+    <circle cx="265" cy="1070" r="44" fill="#0B1418"/>
+    <ellipse cx="265" cy="1040" rx="64" ry="12" fill="#0B1418"/>
+    <rect x="235" y="1002" width="60" height="38" fill="#0B1418"/>
+    <line x1="300" y1="1175" x2="540" y2="1150" stroke="#D99A3D" stroke-width="18" stroke-linecap="round"/>
+    <!-- Lantern between them -->
+    <circle cx="540" cy="1270" r="110" fill="#D99A3D" opacity="0.22"/>
+    <circle cx="540" cy="1270" r="22" fill="#D99A3D"/>
+    <!-- Hooded target on right -->
+    <path d="M740 1560 L775 1130 Q825 1030 875 1130 L910 1560 Z" fill="#0B1418" stroke="#8E2C2C" stroke-width="3"/>
+    <circle cx="825" cy="1085" r="42" fill="#0B1418"/>
+    
+  <ellipse cx="378" cy="1306" rx="594" ry="90" fill="#E8E1D0" opacity="0.08"/>
+  <ellipse cx="778" cy="1459" rx="540" ry="110" fill="#E8E1D0" opacity="0.07"/>
+  <rect y="998" width="1080" height="922" fill="url(#fog)"/>
+  <rect width="1080" height="1920" fill="url(#vignette)"/>
+</svg>

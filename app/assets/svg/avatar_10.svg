@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Avatar Peixe</title>
+  <!-- PLACEHOLDER: avatar_10 -->
+  
+      <circle cx="128" cy="128" r="124" fill="#12222A" stroke="#1C3440" stroke-width="8"/>
+      <circle cx="128" cy="128" r="106" fill="#0B1418" stroke="#D99A3D" stroke-width="2" opacity="0.6"/>
+      <path d="M72 128 Q128 84 172 128 Q128 172 72 128 Z" fill="#E8E1D0"/><polygon points="168,128 194,102 194,154" fill="#E8E1D0"/><circle cx="102" cy="122" r="5" fill="#0B1418"/>
+      
+</svg>
