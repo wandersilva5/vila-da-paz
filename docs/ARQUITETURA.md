@@ -132,26 +132,27 @@ interface Room {
 LOBBY
   └─(host inicia; completa bots até 6; sorteia papéis)→ ROLE_REVEAL
 ROLE_REVEAL
-  └─(todos confirmam ou 30s)→ PROLOGUE
+  └─(todos os humanos vivos confirmam)→ PROLOGUE (sem timeout)
 PROLOGUE
-  └─(4 slides; host avança ou 12s/slide)→ NIGHT (round=1)
+  └─(4 slides; host avança/volta manualmente)→ NIGHT (round=1)
 NIGHT
   └─(todos agem ou timer)→ DAWN
 DAWN
-  └─(aplica morte; se detetive morto → GAME_OVER; senão entrega resultado)→ DISCUSSION
+  └─(aplica morte; se detetive morto → GAME_OVER; senão entrega resultado; host avança)→ DISCUSSION (sem timeout)
 DISCUSSION
   └─(host encerra, timer, ou APONTAR)→ VOTE  |  APONTAR correto → GAME_OVER
 VOTE
   └─(todos votam ou timer)→ RESOLVE
 RESOLVE
-  └─(aplica voto; se assassino/detetive eliminado → GAME_OVER; se round >= maxNights → GAME_OVER; senão round+1 → NIGHT)
+  └─(aplica voto; host avança; se assassino/detetive eliminado → GAME_OVER; se round >= maxNights → GAME_OVER; senão round+1 → NIGHT)
 GAME_OVER
   └─(host: revanche)→ LOBBY (remove bots, revive todos, limpa papéis)
 ```
 
 **Regras de transição:**
-- Cada fase tem `phaseEndsAt` (relógio do servidor). O cliente usa para desenhar o cronômetro; o servidor é quem decide.
-- Ao entrar em uma fase, o servidor limpa timers da fase anterior e agenda o timeout.
+- `NIGHT`, `DISCUSSION` e `VOTE` têm `phaseEndsAt` (relógio do servidor) e timeout; o cliente usa para desenhar o cronômetro.
+- `ROLE_REVEAL`, `PROLOGUE`, `DAWN` e `RESOLVE` não têm timeout (`phaseEndsAt = 0`): a leitura fica no ritmo do usuário; o host avança manualmente (no prólogo também pode voltar um slide). A revelação do papel espera todos os humanos conectados confirmarem (bots e desconectados contam como prontos; jogador removido/reconectado reavalia o avanço).
+- Ao entrar em uma fase, o servidor limpa timers da fase anterior.
 - `NIGHT` com `round === 1`: Assassino sem ação; Detetive investiga.
 - `NIGHT` com `round >= 2`: ambos agem; `resolver.ts` aplica a ordem do item 4.3 do plano.
 - `APONTAR` durante `DISCUSSION`: resolve na hora. Correto → `GAME_OVER` (detetive). Errado → marca `detectiveRevealed`, narra, segue para `VOTE`.
@@ -182,9 +183,9 @@ Tudo puro, sem I/O, para teste unitário direto.
 | `room:rematch` | — | host, GAME_OVER | volta ao lobby |
 | `room:leave` | — | qualquer | atualiza sala |
 | `game:ackRole` | — | jogador, ROLE_REVEAL | marca confirmado |
-| `game:advance` | — | host, PROLOGUE/DAWN | próximo slide/fase |
+| `game:advance` | `{ direction?: 'next' \| 'back' }` | host, PROLOGUE/DAWN/RESOLVE | próximo slide/fase (voltar só no prólogo) |
 | `night:act` | `{ targetId }` | Assassino (round≥2) ou Detetive, NIGHT | valida e registra |
-| `day:opinion` | `{ targetId, type: 'distrust'\|'trust' }` | vivo, DISCUSSION, máx. 3/dia | `game:opinion` |
+| `day:opinion` | `{ targetId, type: 'distrust'\|'trust', line?: string }` | vivo, DISCUSSION, máx. 3/dia; `line` até 160 caracteres | `game:opinion` |
 | `day:claimDetective` | — | vivo, DISCUSSION, 1x por partida | `game:claim` |
 | `day:accuse` | `{ targetId }` | Detetive, DISCUSSION, 1x por partida | `game:accusation:result` |
 | `day:vote` | `{ targetId \| null }` | vivo, VOTE | `game:vote:cast` |

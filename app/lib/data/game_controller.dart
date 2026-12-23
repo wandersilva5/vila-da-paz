@@ -225,14 +225,6 @@ class GameController extends ChangeNotifier {
         }
         break;
 
-      case 'game:opinion':
-        final line = map['line'] as String?;
-        if (line != null && line.isNotEmpty) {
-          _toastMessage = line;
-          notifyListeners();
-        }
-        break;
-
       case 'game:claim':
         final pid = map['playerId'] as String?;
         final line = map['line'] as String?;
@@ -375,8 +367,11 @@ class GameController extends ChangeNotifier {
     if (res['ok'] != true) _setAckError(res);
   }
 
-  Future<void> advancePhase() async {
-    final res = await _socket.emitAck('game:advance');
+  Future<void> advancePhase({bool back = false}) async {
+    final res = await _socket.emitAck(
+      'game:advance',
+      back ? {'direction': 'back'} : null,
+    );
     if (res['ok'] != true) _setAckError(res);
   }
 
@@ -391,12 +386,25 @@ class GameController extends ChangeNotifier {
     }
   }
 
-  Future<void> submitOpinion(String targetId, String type) async {
-    final res = await _socket.emitAck('day:opinion', {
+  Future<bool> submitOpinion(
+    String targetId,
+    String type, {
+    String? line,
+  }) async {
+    final clean = line?.trim();
+    final payload = <String, dynamic>{
       'targetId': targetId,
       'type': type,
-    });
-    if (res['ok'] != true) _setAckError(res);
+    };
+    if (clean != null && clean.isNotEmpty) {
+      payload['line'] = clean;
+    }
+    final res = await _socket.emitAck('day:opinion', payload);
+    if (res['ok'] != true) {
+      _setAckError(res);
+      return false;
+    }
+    return true;
   }
 
   Future<void> claimDetective() async {

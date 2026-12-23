@@ -29,13 +29,16 @@ class _HowToPlayScreenState extends State<HowToPlayScreen> {
       body:
           'Na Noite 1 ("A Noite do Presságio"), ninguém morre — apenas o Detetive investiga.\n\n'
           'A partir da Noite 2, o Assassino escolhe uma vítima enquanto o Detetive observa alguém. '
-          'Ao amanhecer, a vila descobre quem caiu e começa a discussão.',
+          'Ao amanhecer, a vila descobre quem caiu e começa a discussão.\n\n'
+          'Os textos do prólogo, amanhecer e sentença só avançam quando o administrador clicar. '
+          'Toque nos parágrafos para revelá-los e leia com calma.',
     ),
     (
       art: 'discussao',
       title: 'Discussão, Blefe e Apontamento',
       body:
-          'Durante a Discussão todos podem opinar ("Desconfio" ou "Confio") e até blefar tocando em "Sou o Detetive".\n\n'
+          'Durante a Discussão todos podem acusar ou defender moradores, escrevendo uma mensagem que aparece na praça e na votação, e até blefar tocando em "Sou o Detetive".\n\n'
+          'Os jogadores automáticos continuam discutindo e votando sozinhos.\n\n'
           'Mas só o Detetive de verdade possui o botão vermelho APONTAR (uma vez por partida):\n'
           '• Se acertar o Assassino: vitória imediata!\n'
           '• Se errar: sua identidade é revelada a todos e a votação continua.',

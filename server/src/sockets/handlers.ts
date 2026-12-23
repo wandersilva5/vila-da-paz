@@ -33,7 +33,14 @@ const targetSchema = z.object({
 const opinionSchema = z.object({
   targetId: z.string().min(1),
   type: z.enum(['distrust', 'trust']),
+  line: z.string().trim().max(200).optional(),
 });
+
+const advanceSchema = z
+  .object({
+    direction: z.enum(['next', 'back']).optional(),
+  })
+  .optional();
 
 const voteSchema = z.object({
   targetId: z.string().min(1).nullable(),
@@ -221,6 +228,7 @@ export function registerSocketHandlers(
           socket.data.token = undefined;
           const destroyed = roomManager.removePlayer(room, player.id);
           if (!destroyed) {
+            sm.onPlayerRemoved(room);
             sm.emitRoomState(room);
           }
         }
@@ -241,11 +249,12 @@ export function registerSocketHandlers(
       }
     });
 
-    socket.on('game:advance', (_raw: unknown, ack?: AckFn) => {
+    socket.on('game:advance', (rawPayload: unknown, ack?: AckFn) => {
       if (!guardRate(ack)) return;
       try {
         const { room, player } = requirePlayerInRoom(roomManager, socket);
-        sm.advanceByHost(room, player.id);
+        const data = advanceSchema.parse(rawPayload ?? {});
+        sm.advanceByHost(room, player.id, data?.direction ?? 'next');
         ack?.({ ok: true });
       } catch (err) {
         sendError(err, ack);
@@ -268,8 +277,8 @@ export function registerSocketHandlers(
       if (!guardRate(ack)) return;
       try {
         const { room, player } = requirePlayerInRoom(roomManager, socket);
-        const { targetId, type } = opinionSchema.parse(rawPayload);
-        sm.submitOpinion(room, player.id, targetId, type);
+        const { targetId, type, line } = opinionSchema.parse(rawPayload);
+        sm.submitOpinion(room, player.id, targetId, type, line);
         ack?.({ ok: true });
       } catch (err) {
         sendError(err, ack);
@@ -325,6 +334,7 @@ export function registerSocketHandlers(
     socket.on('disconnect', () => {
       const found = roomManager.handleDisconnect(socket.id);
       if (found) {
+        sm.onPresenceChanged(found.room);
         sm.emitRoomState(found.room);
       }
     });

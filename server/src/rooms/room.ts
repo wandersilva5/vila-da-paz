@@ -81,6 +81,7 @@ export interface GameState {
   opinions: Opinion[];
   claims: Claim[];
   phaseEndsAt: number;
+  pendingResolveWinner?: { winner: Winner; reason: VictoryReason };
   history: RoundLog[];
   gameOver?: {
     winner: Winner;

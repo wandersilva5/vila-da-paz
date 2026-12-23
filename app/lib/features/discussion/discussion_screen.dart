@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme.dart';
 import '../../data/game_controller.dart';
 import '../../data/models.dart';
+import '../../shared/widgets/opinion_feed.dart';
 import '../../shared/widgets/player_grid.dart';
 import '../../shared/widgets/scene_art.dart';
 import '../../shared/widgets/timer_ring.dart';
@@ -17,6 +18,34 @@ class DiscussionScreen extends StatefulWidget {
 
 class _DiscussionScreenState extends State<DiscussionScreen> {
   String? _selectedId;
+  final _messageController = TextEditingController();
+
+  @override
+  void dispose() {
+    _messageController.dispose();
+    super.dispose();
+  }
+
+  PublicPlayer? _selectedPlayer() {
+    final room = widget.controller.room!;
+    return room.players
+        .where((p) => p.id == _selectedId && p.alive)
+        .firstOrNull;
+  }
+
+  Future<void> _sendOpinion(String type) async {
+    final target = _selectedPlayer();
+    if (target == null) return;
+    final ok = await widget.controller.submitOpinion(
+      target.id,
+      type,
+      line: _messageController.text,
+    );
+    if (ok && mounted) {
+      _messageController.clear();
+      FocusScope.of(context).unfocus();
+    }
+  }
 
   Future<void> _confirmAccuse(PublicPlayer target) async {
     final step1 = await showDialog<bool>(
@@ -106,16 +135,9 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
     final isAlive = ctrl.isAlive;
     final opinionsLeft = 3 - ctrl.myOpinionsToday;
     final claimedIds = room.claims.map((c) => c.playerId).toSet();
-    final selectedPlayer = room.players
-        .where((p) => p.id == _selectedId && p.alive)
-        .firstOrNull;
-
-    final todayOpinions = room.opinions
-        .where((o) => o.day == room.round)
-        .toList()
-        .reversed
-        .take(6)
-        .toList();
+    final selectedPlayer = _selectedPlayer();
+    final hasTodayOpinions =
+        room.opinions.any((o) => o.day == room.round);
 
     return Scaffold(
       body: Stack(
@@ -139,7 +161,7 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                           ),
                           Text(
                             isAlive
-                                ? 'Toque em um morador para opinar'
+                                ? 'Toque em um morador para acusar ou defender'
                                 : 'Modo Espectador',
                             style: TextStyle(
                               color: isAlive
@@ -157,6 +179,15 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                     ),
                   ],
                 ),
+                if (hasTodayOpinions) ...[
+                  const SizedBox(height: 12),
+                  OpinionFeed(
+                    opinions: room.opinions,
+                    players: room.players,
+                    day: room.round,
+                    maxItems: 8,
+                  ),
+                ],
                 const SizedBox(height: 12),
                 PlayerGrid(
                   players: room.players,
@@ -170,39 +201,51 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                 ),
                 if (isAlive) ...[
                   const SizedBox(height: 12),
+                  TextField(
+                    controller: _messageController,
+                    enabled: opinionsLeft > 0,
+                    maxLength: 160,
+                    maxLines: 2,
+                    minLines: 1,
+                    textInputAction: TextInputAction.done,
+                    decoration: InputDecoration(
+                      hintText: 'Escreva sua acusação ou defesa (opcional)...',
+                      counterText: '',
+                      filled: true,
+                      fillColor: AppColors.surface.withValues(alpha: 0.9),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
                   Row(
                     children: [
                       Expanded(
                         child: ElevatedButton.icon(
-                          icon: const Icon(Icons.visibility_outlined),
-                          label: Text('Desconfio ($opinionsLeft)'),
+                          icon: const Icon(Icons.warning_amber_rounded),
+                          label: Text('Acusar ($opinionsLeft)'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.elevated,
+                            backgroundColor: AppColors.blood,
                             foregroundColor: AppColors.bone,
                           ),
                           onPressed: selectedPlayer == null || opinionsLeft <= 0
                               ? null
-                              : () => ctrl.submitOpinion(
-                                    selectedPlayer.id,
-                                    'distrust',
-                                  ),
+                              : () => _sendOpinion('distrust'),
                         ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: ElevatedButton.icon(
                           icon: const Icon(Icons.handshake_outlined),
-                          label: Text('Confio ($opinionsLeft)'),
+                          label: Text('Defender ($opinionsLeft)'),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.success,
                             foregroundColor: AppColors.bone,
                           ),
                           onPressed: selectedPlayer == null || opinionsLeft <= 0
                               ? null
-                              : () => ctrl.submitOpinion(
-                                    selectedPlayer.id,
-                                    'trust',
-                                  ),
+                              : () => _sendOpinion('trust'),
                         ),
                       ),
                     ],
@@ -236,35 +279,6 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                     ],
                   ),
                 ],
-                if (todayOpinions.isNotEmpty) ...[
-                  const SizedBox(height: 14),
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Vozes da Praça',
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(color: AppColors.amber),
-                          ),
-                          const SizedBox(height: 8),
-                          for (final op in todayOpinions)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 6),
-                              child: _OpinionTile(
-                                opinion: op,
-                                players: room.players,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
                 if (ctrl.isHost) ...[
                   const SizedBox(height: 12),
                   OutlinedButton(
@@ -277,50 +291,6 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _OpinionTile extends StatelessWidget {
-  final OpinionModel opinion;
-  final List<PublicPlayer> players;
-
-  const _OpinionTile({required this.opinion, required this.players});
-
-  @override
-  Widget build(BuildContext context) {
-    final from = players
-        .where((p) => p.id == opinion.fromId)
-        .map((p) => p.name)
-        .firstOrNull ??
-        '?';
-    final target = players
-        .where((p) => p.id == opinion.targetId)
-        .map((p) => p.name)
-        .firstOrNull ??
-        '?';
-    final isDistrust = opinion.type == 'distrust';
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(
-          isDistrust ? Icons.warning_amber : Icons.verified_outlined,
-          size: 16,
-          color: isDistrust ? AppColors.bloodBright : AppColors.success,
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            opinion.line != null && opinion.line!.isNotEmpty
-                ? '$from: "${opinion.line}"'
-                : '$from ${isDistrust ? 'desconfia de' : 'confia em'} $target.',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.bone,
-                ),
-          ),
-        ),
-      ],
     );
   }
 }

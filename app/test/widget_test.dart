@@ -5,12 +5,14 @@ import 'package:vila_da_paz/core/asset_catalog.dart';
 import 'package:vila_da_paz/core/theme.dart';
 import 'package:vila_da_paz/data/game_controller.dart';
 import 'package:vila_da_paz/data/models.dart';
+import 'package:vila_da_paz/features/discussion/discussion_screen.dart';
 import 'package:vila_da_paz/features/game_over/game_over_screen.dart';
 import 'package:vila_da_paz/features/home/home_screen.dart';
 import 'package:vila_da_paz/features/lobby/lobby_screen.dart';
 import 'package:vila_da_paz/features/night/night_screen.dart';
 import 'package:vila_da_paz/features/role_reveal/role_reveal_screen.dart';
 import 'package:vila_da_paz/features/voting/voting_screen.dart';
+import 'package:vila_da_paz/shared/widgets/narration_player.dart';
 
 class _FakeController extends GameController {
   RoomStateModel? _fakeRoom;
@@ -48,7 +50,10 @@ class _FakeController extends GameController {
   String? get playerId => _fakePlayerId;
 }
 
-RoomStateModel _sampleRoom(GamePhase phase) {
+RoomStateModel _sampleRoom(
+  GamePhase phase, {
+  List<Map<String, dynamic>> opinions = const [],
+}) {
   final wire = switch (phase) {
     GamePhase.lobby => 'LOBBY',
     GamePhase.roleReveal => 'ROLE_REVEAL',
@@ -77,7 +82,7 @@ RoomStateModel _sampleRoom(GamePhase phase) {
     'prologueSlide': 1,
     'detectiveRevealedId': null,
     'claims': const [],
-    'opinions': const [],
+    'opinions': opinions,
     'votedPlayerIds': const [],
     'players': [
       for (var i = 1; i <= 6; i++)
@@ -210,6 +215,96 @@ void main() {
     );
     expect(find.text('Condenar Selecionado'), findsOneWidget);
     expect(find.text('Abster-se'), findsOneWidget);
+  });
+
+  testWidgets('NarrationPlayer reveals paragraphs only on tap', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.build(),
+        home: const Scaffold(
+          body: NarrationPlayer(
+            narration: NarrationPayload(
+              id: 'noite_comum',
+              title: 'Noite',
+              artKey: 'noite',
+              paragraphs: ['Primeiro parágrafo.', 'Segundo parágrafo.'],
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Primeiro parágrafo.'), findsOneWidget);
+    expect(find.text('Segundo parágrafo.'), findsNothing);
+
+    await tester.pump(const Duration(seconds: 20));
+    expect(find.text('Segundo parágrafo.'), findsNothing);
+
+    await tester.tap(find.text('Primeiro parágrafo.'));
+    await tester.pump();
+    expect(find.text('Segundo parágrafo.'), findsOneWidget);
+  });
+
+  testWidgets('DiscussionScreen shows discussion and accusation input', (tester) async {
+    _usePortraitViewport(tester);
+    final ctrl = _FakeController()
+      ..seed(
+        room: _sampleRoom(
+          GamePhase.discussion,
+          opinions: [
+            {
+              'id': 'o1',
+              'fromId': 'p2',
+              'targetId': 'p3',
+              'type': 'distrust',
+              'day': 2,
+              'line': 'Foi o Jogador 3!',
+            },
+          ],
+        ),
+        playerId: 'p1',
+      );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.build(),
+        home: DiscussionScreen(controller: ctrl),
+      ),
+    );
+    expect(find.text('Vozes da Praça (1)'), findsOneWidget);
+    expect(find.textContaining('Foi o Jogador 3!'), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Acusar (3)'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Acusar (3)'), findsOneWidget);
+    expect(find.text('Defender (3)'), findsOneWidget);
+  });
+
+  testWidgets('VotingScreen shows the discussion to help voting', (tester) async {
+    _usePortraitViewport(tester);
+    final ctrl = _FakeController()
+      ..seed(
+        room: _sampleRoom(
+          GamePhase.vote,
+          opinions: [
+            {
+              'id': 'o1',
+              'fromId': 'p2',
+              'targetId': 'p3',
+              'type': 'distrust',
+              'day': 2,
+              'line': 'Suspeito do Jogador 3.',
+            },
+          ],
+        ),
+        playerId: 'p1',
+      );
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.build(), home: VotingScreen(controller: ctrl)),
+    );
+    expect(find.text('Vozes da Praça (1)'), findsOneWidget);
+    expect(find.textContaining('Suspeito do Jogador 3.'), findsOneWidget);
   });
 
   testWidgets('GameOverScreen renders winner and revealed roles', (tester) async {

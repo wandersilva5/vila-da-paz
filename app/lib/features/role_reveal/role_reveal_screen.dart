@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../core/theme.dart';
 import '../../data/game_controller.dart';
 import '../../shared/widgets/role_card.dart';
-import '../../shared/widgets/timer_ring.dart';
 
 class RoleRevealScreen extends StatelessWidget {
   final GameController controller;
@@ -24,21 +23,15 @@ class RoleRevealScreen extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           child: Column(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Revelação do Papel',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  TimerRing(
-                    endsAtMs: room.phaseEndsAt,
-                    totalSeconds: 30,
-                  ),
-                ],
+              Text(
+                'Revelação do Papel',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Leia com calma. A partida só continua quando todos confirmarem.',
+                style: Theme.of(context).textTheme.bodyMedium,
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
               Expanded(

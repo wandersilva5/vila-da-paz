@@ -3,7 +3,6 @@ import '../../core/theme.dart';
 import '../../data/game_controller.dart';
 import '../../shared/widgets/narration_player.dart';
 import '../../shared/widgets/scene_art.dart';
-import '../../shared/widgets/timer_ring.dart';
 
 class DawnScreen extends StatelessWidget {
   final GameController controller;
@@ -25,21 +24,9 @@ class DawnScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(18),
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Amanhecer — Dia ${room.round}',
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    TimerRing(
-                      endsAtMs: room.phaseEndsAt,
-                      totalSeconds: 15,
-                    ),
-                  ],
+                Text(
+                  'Amanhecer — Dia ${room.round}',
+                  style: Theme.of(context).textTheme.headlineSmall,
                 ),
                 const SizedBox(height: 16),
                 NarrationPlayer(narration: controller.narration),
@@ -94,12 +81,12 @@ class DawnScreen extends StatelessWidget {
                 const SizedBox(height: 20),
                 if (isHost)
                   ElevatedButton(
-                    onPressed: controller.advancePhase,
+                    onPressed: () => controller.advancePhase(),
                     child: const Text('Ir para a Praça'),
                   )
                 else
                   Text(
-                    'A vila se reúne na praça em instantes...',
+                    'Aguardando o administrador abrir a praça...',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),

@@ -86,13 +86,13 @@ LOBBY → ROLE_REVEAL → PRÓLOGO → NOITE 1 (sem morte) → AMANHECER → DIS
 | Fase | O que acontece | Ações | Duração padrão |
 |---|---|---|---|
 | **Lobby** | Jogadores entram; admin configura; bots são adicionados ao iniciar | entrar, configurar, iniciar | livre |
-| **Revelação** | Cada jogador vê só o próprio papel e confirma | confirmar | até 30s (ou todos confirmarem) |
-| **Prólogo** | 4 slides de narração com arte | admin avança | livre (auto 12s por slide) |
+| **Revelação** | Cada jogador vê só o próprio papel e confirma | confirmar | até todos os humanos confirmarem (sem timer) |
+| **Prólogo** | 4 slides de narração com arte | admin avança/volta | manual (sem auto-avanço) |
 | **Noite** | Ações secretas simultâneas | Assassino mata (n≥2); Detetive investiga | 30s |
-| **Amanhecer** | Narração + vítima + resultado privado do Detetive | admin avança | 15s |
-| **Discussão** | Conversa, opiniões, declaração de Detetive, apontamento | opinar, declarar-se, APONTAR | 150s (admin pode encerrar) |
+| **Amanhecer** | Narração + vítima + resultado privado do Detetive | admin avança | manual (sem timer) |
+| **Discussão** | Conversa, acusações/defesas com texto, declaração de Detetive, apontamento | acusar/defender, declarar-se, APONTAR | 150s (admin pode encerrar) |
 | **Votação** | Todos os vivos votam; voto oculto até o fim | votar / abster | 45s |
-| **Resolução** | Revela papel do condenado, narra e checa vitória | — | 12s |
+| **Resolução** | Revela papel do condenado, narra e checa vitória | admin continua | manual (sem timer) |
 | **Fim** | Vencedor, narração final, papéis revelados, revanche | jogar de novo | livre |
 
 ### 4.2 Noite 1 — "A Noite do Presságio"
@@ -117,12 +117,12 @@ LOBBY → ROLE_REVEAL → PRÓLOGO → NOITE 1 (sem morte) → AMANHECER → DIS
 ### 4.4 Discussão (dia)
 
 - Cronômetro visível para todos; o admin pode encerrar antes.
-- **Opinar:** qualquer jogador vivo pode marcar outro como **"Desconfio"** ou **"Confio"**. É público e não obriga voto. Limite: 3 opiniões por jogador por dia.
+- **Acusar/Defender:** qualquer jogador vivo pode marcar outro como **"Acusar"** (desconfia) ou **"Defender"** (confia) e opcionalmente escrever uma mensagem curta (até 160 caracteres). O texto aparece no feed "Vozes da Praça" durante a discussão e na votação. É público e não obriga voto. Limite: 3 opiniões por jogador por dia. Os bots continuam publicando opiniões automaticamente.
 - **Declarar-se Detetive:** qualquer jogador vivo pode tocar em "Sou o Detetive" uma vez por partida. É só uma declaração pública (verdade ou blefe) — não dá poder nenhum.
 - **APONTAR (só o Detetive):** botão exclusivo, uma vez por partida, com dupla confirmação.
   - **Correto:** vitória imediata da vila com destaque para o Detetive.
   - **Errado:** o Detetive é publicamente revelado como Detetive, perde o direito de apontar e a votação do dia continua. Se o Assassino não for condenado nesse dia, à noite ele mata o Detetive revelado.
-- Chat de texto livre: **opcional** (fase 2). A discussão principal é por voz/presencial.
+- Chat de texto livre: **opcional** (fase 2). A discussão principal é por voz/presencial; as mensagens de acusação/defesa ficam registradas no feed da praça e da votação.
 
 ### 4.5 Votação
 
@@ -209,11 +209,11 @@ O bot tem um "cérebro" por papel, com relógio e aleatoriedade controlada (seed
 | **Entrar na sala** | Código (6 caracteres), nome, escolha de avatar, validação |
 | **Lobby** | Código grande + compartilhar; lista de jogadores; configurações (admin); contagem "x/6 mínimo"; **Iniciar** |
 | **Revelação de papel** | Carta em tela cheia com arte, nome do papel, texto e objetivo; "Guardar segredo" |
-| **Prólogo** | 4 slides com arte e narração; toque/avanço do admin |
+| **Prólogo** | 4 slides com arte e narração; parágrafos revelados por toque; admin avança/volta manualmente |
 | **Noite** | Céu escuro animado; Assassino: grade de alvos; Detetive: grade de investigação; aldeão: "durma…" + narração |
 | **Amanhecer** | Narração; vítima revelada (ou "noite sem sangue"); resultado privado do Detetive |
-| **Discussão** | Anel de tempo; grade de vivos; botões **Opinar**, **Sou o Detetive**, **APONTAR** (só Detetive); feed de opiniões |
-| **Votação** | Grade de vivos; confirmação; "votos recebidos"; revelação animada; resultado |
+| **Discussão** | Anel de tempo; feed "Vozes da Praça"; grade de vivos; campo de mensagem; botões **Acusar**, **Defender**, **Sou o Detetive**, **APONTAR** (só Detetive) |
+| **Votação** | Feed "Vozes da Praça"; grade de vivos; confirmação; "votos recebidos"; revelação animada; resultado |
 | **Resolução** | Carta do condenado virada + narração + quem morreu |
 | **Fim** | Vitória/derrota, narração final, todos os papéis revelados, **Jogar de novo** |
 | **Espectador** | Estado público + selo "fantasma"; sem botões de ação |

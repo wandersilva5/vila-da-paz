@@ -1,11 +1,8 @@
 import type { Server } from 'socket.io';
 import {
-  DAWN_SECONDS,
+  MAX_OPINION_LINE_LENGTH,
   MAX_OPINIONS_PER_DAY,
   PROLOGUE_SLIDE_COUNT,
-  PROLOGUE_SLIDE_SECONDS,
-  RESOLVE_SECONDS,
-  ROLE_REVEAL_SECONDS,
 } from '../config.js';
 import {
   GameState,
@@ -181,12 +178,14 @@ export class GameStateMachine implements BotActionSink {
   private enterRoleReveal(room: Room): void {
     this.clearTimers(room);
     room.phase = 'ROLE_REVEAL';
-    this.schedulePhaseTimeout(room, ROLE_REVEAL_SECONDS, () => {
-      if (room.phase === 'ROLE_REVEAL') {
-        this.enterPrologue(room, 1);
-      }
-    });
+    room.game!.phaseEndsAt = 0;
     this.emitPhaseAndNarration(room, 'logo');
+  }
+
+  private allHumansReady(room: Room): boolean {
+    return room.players.every(
+      (p) => p.isBot || p.roleAcked || !p.connected
+    );
   }
 
   ackRole(room: Room, playerId: string): void {
@@ -198,11 +197,22 @@ export class GameStateMachine implements BotActionSink {
     player.roleAcked = true;
     room.lastActivity = Date.now();
 
-    const allAcked = room.players.every((p) => p.isBot || p.roleAcked);
-    if (allAcked) {
+    if (this.allHumansReady(room)) {
       this.enterPrologue(room, 1);
     } else {
       this.emitRoomState(room);
+    }
+  }
+
+  onPlayerRemoved(room: Room): void {
+    if (room.phase === 'ROLE_REVEAL' && this.allHumansReady(room)) {
+      this.enterPrologue(room, 1);
+    }
+  }
+
+  onPresenceChanged(room: Room): void {
+    if (room.phase === 'ROLE_REVEAL' && this.allHumansReady(room)) {
+      this.enterPrologue(room, 1);
     }
   }
 
@@ -210,30 +220,33 @@ export class GameStateMachine implements BotActionSink {
     this.clearTimers(room);
     room.phase = 'PROLOGUE';
     room.game!.prologueSlide = slide;
+    room.game!.phaseEndsAt = 0;
     const narrationId = `prologo_${slide}` as
       | 'prologo_1'
       | 'prologo_2'
       | 'prologo_3'
       | 'prologo_4';
     const narration = buildNarration(narrationId);
-    this.schedulePhaseTimeout(room, PROLOGUE_SLIDE_SECONDS, () => {
-      if (room.phase !== 'PROLOGUE' || !room.game) return;
-      if (room.game.prologueSlide < PROLOGUE_SLIDE_COUNT) {
-        this.enterPrologue(room, room.game.prologueSlide + 1);
-      } else {
-        room.round = 1;
-        this.enterNight(room);
-      }
-    });
     this.emitPhaseAndNarration(room, narration.artKey, narration);
   }
 
-  advanceByHost(room: Room, actorId: string): void {
+  advanceByHost(
+    room: Room,
+    actorId: string,
+    direction: 'next' | 'back' = 'next'
+  ): void {
     if (room.hostId !== actorId) {
       throw new RoomError('NOT_HOST', 'Apenas o admin pode avançar a narração.');
     }
     room.lastActivity = Date.now();
     if (room.phase === 'PROLOGUE' && room.game) {
+      if (direction === 'back') {
+        if (room.game.prologueSlide <= 1) {
+          throw new RoomError('INVALID_PHASE', 'Não há capítulo anterior.');
+        }
+        this.enterPrologue(room, room.game.prologueSlide - 1);
+        return;
+      }
       if (room.game.prologueSlide < PROLOGUE_SLIDE_COUNT) {
         this.enterPrologue(room, room.game.prologueSlide + 1);
       } else {
@@ -242,8 +255,15 @@ export class GameStateMachine implements BotActionSink {
       }
       return;
     }
+    if (direction !== 'next') {
+      throw new RoomError('INVALID_PHASE', 'Não há como voltar nesta fase.');
+    }
     if (room.phase === 'DAWN') {
       this.finishDawn(room);
+      return;
+    }
+    if (room.phase === 'RESOLVE') {
+      this.finishResolve(room);
       return;
     }
     throw new RoomError('INVALID_PHASE', 'Nada para avançar nesta fase.');
@@ -383,11 +403,7 @@ export class GameStateMachine implements BotActionSink {
       }
     }
 
-    this.schedulePhaseTimeout(room, DAWN_SECONDS, () => {
-      if (room.phase === 'DAWN') {
-        this.finishDawn(room);
-      }
-    });
+    room.game!.phaseEndsAt = 0;
     this.emitPhaseAndNarration(room, dawnNarration.artKey, dawnNarration);
   }
 
@@ -443,13 +459,19 @@ export class GameStateMachine implements BotActionSink {
       );
     }
 
+    const cleanLine =
+      line
+        ?.replace(/[\u0000-\u001F\u007F]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, MAX_OPINION_LINE_LENGTH) || undefined;
     const opinion: Opinion = {
       id: `${room.round}_${actor.id}_${room.game.opinions.length + 1}`,
       fromId: actor.id,
       targetId: target.id,
       type,
       day: room.round,
-      line,
+      line: cleanLine,
     };
     room.game.opinions.push(opinion);
     room.lastActivity = Date.now();
@@ -646,18 +668,24 @@ export class GameStateMachine implements BotActionSink {
       room.round,
       room.config.maxNights
     );
-
-    this.schedulePhaseTimeout(room, RESOLVE_SECONDS, () => {
-      if (room.phase !== 'RESOLVE') return;
-      if (postWinner) {
-        this.enterGameOver(room, postWinner.winner, postWinner.reason);
-      } else {
-        room.round += 1;
-        this.enterNight(room);
-      }
-    });
+    game.pendingResolveWinner = postWinner
+      ? { winner: postWinner.winner, reason: postWinner.reason }
+      : undefined;
+    game.phaseEndsAt = 0;
 
     this.emitPhaseAndNarration(room, narration.artKey, narration);
+  }
+
+  private finishResolve(room: Room): void {
+    if (room.phase !== 'RESOLVE' || !room.game) return;
+    const pending = room.game.pendingResolveWinner;
+    room.game.pendingResolveWinner = undefined;
+    if (pending) {
+      this.enterGameOver(room, pending.winner, pending.reason);
+    } else {
+      room.round += 1;
+      this.enterNight(room);
+    }
   }
 
   private enterGameOver(

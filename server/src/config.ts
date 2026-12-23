@@ -8,13 +8,10 @@ export const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const ROOM_TTL_MS = 2 * 60 * 60 * 1000;
 export const LOBBY_DISCONNECT_GRACE_MS = 60 * 1000;
 
-export const ROLE_REVEAL_SECONDS = 30;
-export const PROLOGUE_SLIDE_SECONDS = 12;
 export const PROLOGUE_SLIDE_COUNT = 4;
-export const DAWN_SECONDS = 15;
-export const RESOLVE_SECONDS = 12;
 
 export const MAX_OPINIONS_PER_DAY = 3;
+export const MAX_OPINION_LINE_LENGTH = 160;
 
 export const PACE_PRESETS: Record<
   Pace,

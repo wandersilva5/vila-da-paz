@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../data/game_controller.dart';
 import '../../shared/widgets/narration_player.dart';
 import '../../shared/widgets/scene_art.dart';
-import '../../shared/widgets/timer_ring.dart';
 import '../../shared/widgets/vote_reveal.dart';
 
 class ResolveScreen extends StatelessWidget {
@@ -14,6 +13,7 @@ class ResolveScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final room = controller.room!;
     final voteResult = controller.lastVoteResult;
+    final isHost = controller.isHost;
 
     return Scaffold(
       body: Stack(
@@ -24,21 +24,9 @@ class ResolveScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(18),
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Sentença da Vila',
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    TimerRing(
-                      endsAtMs: room.phaseEndsAt,
-                      totalSeconds: 12,
-                    ),
-                  ],
+                Text(
+                  'Sentença da Vila',
+                  style: Theme.of(context).textTheme.headlineSmall,
                 ),
                 const SizedBox(height: 14),
                 if (voteResult != null) ...[
@@ -46,6 +34,18 @@ class ResolveScreen extends StatelessWidget {
                   const SizedBox(height: 14),
                 ],
                 NarrationPlayer(narration: controller.narration),
+                const SizedBox(height: 16),
+                if (isHost)
+                  ElevatedButton(
+                    onPressed: () => controller.advancePhase(),
+                    child: const Text('Continuar'),
+                  )
+                else
+                  Text(
+                    'Aguardando o administrador continuar...',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
               ],
             ),
           ),

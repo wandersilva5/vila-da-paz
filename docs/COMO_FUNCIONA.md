@@ -41,7 +41,7 @@ Ninguém sabe o papel de ninguém. Ganha quem descobrir o Assassino — ou quem 
 ## 4. Passo a passo de uma partida
 
 ### 4.1 Prólogo
-Todos leem a história da Vila da Paz em 4 telas ilustradas: o sino que tocou tarde, a porta aberta, o homem que enxerga e a praça em silêncio. O admin avança as telas.
+Todos leem a história da Vila da Paz em 4 telas ilustradas: o sino que tocou tarde, a porta aberta, o homem que enxerga e a praça em silêncio. O texto só avança quando o admin clica; ele também pode voltar ao capítulo anterior. Toque nos parágrafos para revelá-los e leia com calma.
 
 ### 4.2 Revelação do papel
 Cada jogador abre sua própria carta e vê **apenas o seu papel** e o que deve fazer. Ao fechar, o papel fica guardado no aparelho (botão "Guardar segredo").
@@ -53,10 +53,10 @@ Cada jogador abre sua própria carta e vê **apenas o seu papel** e o que deve f
 - Os **aldeões** dormem (veem a narração da noite).
 
 ### 4.4 Amanhecer
-Todos veem a narração do amanhecer. O Detetive recebe o resultado da investigação em particular (só se estiver vivo).
+Todos veem a narração do amanhecer; o texto só avança quando o admin clica. O Detetive recebe o resultado da investigação em particular (só se estiver vivo).
 
 ### 4.5 Discussão
-- Abre um cronômetro. Todos conversam (por voz, pessoalmente ou por chamada) e podem usar o botão **Opinar** para marcar em quem **desconfiam** ou em quem **confiam**. A opinião é pública, mas não obriga o voto.
+- Abre um cronômetro. Todos conversam (por voz, pessoalmente ou por chamada) e podem **Acusar** (desconfiar) ou **Defender** (confiar) outro morador, escrevendo uma mensagem curta que aparece no feed "Vozes da Praça" durante a discussão e também na votação. A opinião é pública, mas não obriga o voto; limite de 3 por jogador por dia.
 - Qualquer um pode tocar em **"Sou o Detetive"** para se declarar publicamente (verdade ou blefe).
 - **O Detetive** tem um botão exclusivo e vermelho: **APONTAR**.
   - **Acertou o Assassino:** a vila vence na hora, e o Detetive é o herói.

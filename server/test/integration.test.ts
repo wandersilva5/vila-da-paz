@@ -47,7 +47,13 @@ describe('integration Socket.IO', () => {
     let gameOverPayload: { winner: string; roles: Record<string, string> } | null = null;
 
     client.on('room:state', (d) => publicPayloads.push(d));
-    client.on('game:phase', (d) => publicPayloads.push(d));
+    client.on('game:phase', (d) => {
+      publicPayloads.push(d);
+      const phase = (d as { phase?: string })?.phase;
+      if (phase === 'PROLOGUE' || phase === 'DAWN' || phase === 'RESOLVE') {
+        client.emit('game:advance', {}, () => {});
+      }
+    });
     client.on('game:opinion', (d) => publicPayloads.push(d));
     client.on('game:vote:cast', (d) => publicPayloads.push(d));
     client.on('game:vote:result', (d) => publicPayloads.push(d));
@@ -89,6 +95,132 @@ describe('integration Socket.IO', () => {
     expect(serialized).not.toContain('"token":');
     expect(serialized).not.toContain('"socketId":');
     expect(serialized).not.toContain(createRes.token);
+  });
+
+  it('narration waits for manual advance and opinions carry text', async () => {
+    const srv = createServer({ timingScale: 0.004, botSeed: 5678 });
+    servers.push(srv);
+    const addr = await srv.start(0, '127.0.0.1');
+
+    const client = await connectClient(addr);
+    sockets.push(client);
+
+    let latestRoom: {
+      phase?: string;
+      prologueSlide?: number;
+      opinions?: Array<{ fromId: string; line?: string }>;
+      players?: Array<{ id: string; isBot: boolean; alive: boolean }>;
+    } | null = null;
+    client.on('room:state', (s) => {
+      latestRoom = s;
+    });
+
+    const waitPhase = (
+      phase: string,
+      slide?: number,
+      timeoutMs = 5000
+    ): Promise<Record<string, unknown>> =>
+      new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          client.off('game:phase', handler);
+          reject(new Error(`timeout waiting for phase ${phase}`));
+        }, timeoutMs);
+        const handler = (d: Record<string, unknown>) => {
+          if (
+            d.phase === phase &&
+            (slide === undefined || d.prologueSlide === slide)
+          ) {
+            clearTimeout(timer);
+            client.off('game:phase', handler);
+            resolve(d);
+          }
+        };
+        client.on('game:phase', handler);
+      });
+
+    const createRes = await emitAck<{ ok: boolean; playerId: string }>(
+      client,
+      'room:create',
+      { name: 'Host', avatar: 'avatar_01' }
+    );
+    expect(createRes.ok).toBe(true);
+    await emitAck(client, 'room:config', { discussionSeconds: 600 });
+
+    await emitAck(client, 'room:start');
+    const prologueP = waitPhase('PROLOGUE', 1);
+    await emitAck(client, 'game:ackRole');
+    await prologueP;
+
+    // Prologue must not auto-advance.
+    await new Promise((r) => setTimeout(r, 150));
+    expect(latestRoom?.phase).toBe('PROLOGUE');
+    expect(latestRoom?.prologueSlide).toBe(1);
+
+    // Host advances manually and can go back to the previous chapter.
+    const slide2P = waitPhase('PROLOGUE', 2);
+    expect((await emitAck<{ ok: boolean }>(client, 'game:advance')).ok).toBe(true);
+    await slide2P;
+
+    const slide1P = waitPhase('PROLOGUE', 1);
+    expect(
+      (
+        await emitAck<{ ok: boolean }>(client, 'game:advance', {
+          direction: 'back',
+        })
+      ).ok
+    ).toBe(true);
+    await slide1P;
+
+    for (const [slide, nextPhase] of [
+      [2, 'PROLOGUE'],
+      [3, 'PROLOGUE'],
+      [4, 'PROLOGUE'],
+      [1, 'NIGHT'],
+    ] as const) {
+      const nextP = waitPhase(nextPhase, nextPhase === 'PROLOGUE' ? slide : undefined);
+      expect((await emitAck<{ ok: boolean }>(client, 'game:advance')).ok).toBe(true);
+      await nextP;
+    }
+
+    // Dawn must wait for the host instead of auto-advancing.
+    await waitPhase('DAWN');
+    await new Promise((r) => setTimeout(r, 150));
+    expect(latestRoom?.phase).toBe('DAWN');
+
+    const discussionP = waitPhase('DISCUSSION');
+    expect((await emitAck<{ ok: boolean }>(client, 'game:advance')).ok).toBe(true);
+    await discussionP;
+
+    const target = latestRoom!.players!.find(
+      (p) => p.isBot && p.alive && p.id !== createRes.playerId
+    )!;
+    const opinionP = new Promise<Record<string, unknown>>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('timeout opinion')), 3000);
+      const handler = (d: Record<string, unknown>) => {
+        if (d.line === 'Foi ele, eu vi!' && d.fromId === createRes.playerId) {
+          clearTimeout(timer);
+          client.off('game:opinion', handler);
+          resolve(d);
+        }
+      };
+      client.on('game:opinion', handler);
+    });
+
+    const opinionRes = await emitAck<{ ok: boolean }>(client, 'day:opinion', {
+      targetId: target.id,
+      type: 'distrust',
+      line: '  Foi ele, eu vi!  ',
+    });
+    expect(opinionRes.ok).toBe(true);
+    const opinion = await opinionP;
+    expect(opinion.targetId).toBe(target.id);
+
+    await new Promise((r) => setTimeout(r, 30));
+    expect(
+      latestRoom?.opinions?.some(
+        (o) => o.fromId === createRes.playerId && o.line === 'Foi ele, eu vi!'
+      )
+    ).toBe(true);
   });
 
   it('6 humans create no bots and support token reconnection', async () => {

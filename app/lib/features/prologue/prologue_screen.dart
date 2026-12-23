@@ -60,19 +60,27 @@ class PrologueScreen extends StatelessWidget {
                     children: [
                       NarrationPlayer(
                         narration: controller.narration,
-                        showTapHint: isHost,
-                        onTapAdvance: isHost ? controller.advancePhase : null,
                       ),
                       const SizedBox(height: 14),
-                      if (isHost)
+                      if (isHost) ...[
+                        if (slide > 1) ...[
+                          OutlinedButton.icon(
+                            onPressed: () =>
+                                controller.advancePhase(back: true),
+                            icon: const Icon(Icons.arrow_back_rounded),
+                            label: const Text('Capítulo anterior'),
+                          ),
+                          const SizedBox(height: 10),
+                        ],
                         ElevatedButton(
-                          onPressed: controller.advancePhase,
+                          onPressed: () => controller.advancePhase(),
                           child: Text(
                               slide < 4 ? 'Próximo Capítulo' : 'Começar a Noite'),
-                        )
-                      else
+                        ),
+                      ] else
                         Text(
-                          'O administrador conduzirá a narração...',
+                          'Toque no texto para revelar os parágrafos. '
+                          'O administrador avança quando todos puderem ler.',
                           textAlign: TextAlign.center,
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),

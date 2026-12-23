@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme.dart';
 import '../../data/game_controller.dart';
+import '../../shared/widgets/opinion_feed.dart';
 import '../../shared/widgets/player_grid.dart';
 import '../../shared/widgets/scene_art.dart';
 import '../../shared/widgets/timer_ring.dart';
@@ -61,6 +62,15 @@ class _VotingScreenState extends State<VotingScreen> {
                     ),
                   ],
                 ),
+                if (room.opinions.any((o) => o.day == room.round)) ...[
+                  const SizedBox(height: 12),
+                  OpinionFeed(
+                    opinions: room.opinions,
+                    players: room.players,
+                    day: room.round,
+                    maxItems: 8,
+                  ),
+                ],
                 const SizedBox(height: 12),
                 if (!isAlive)
                   const Card(
