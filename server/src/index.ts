@@ -1,4 +1,5 @@
 import os from 'node:os';
+import { pathToFileURL } from 'node:url';
 import Fastify from 'fastify';
 import { Server } from 'socket.io';
 import { SERVER_HOST, SERVER_PORT } from './config.js';
@@ -67,7 +68,7 @@ function formatAddresses(address: string): string {
 }
 
 const isMainModule =
-  import.meta.url === `file:///${process.argv[1]?.replace(/\\/g, '/')}`;
+  !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (isMainModule) {
   const app = createServer();
