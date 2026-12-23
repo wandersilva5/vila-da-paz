@@ -14,6 +14,10 @@ A documentação completa de regras, narração, arte e arquitetura está em [`d
 
 ## Rodando o servidor
 
+No Windows, basta dar duplo clique em `start_server.bat` na raiz do projeto (instala dependências se faltarem, compila, mostra o IP do PC na rede e sobe o servidor na porta 3000). Na primeira vez, aceite o UAC ou libere a porta 3000 no Firewall do Windows para redes privadas.
+
+Ou manualmente:
+
 ```powershell
 cd server
 npm install

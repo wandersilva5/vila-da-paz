@@ -1,3 +1,4 @@
+import os from 'node:os';
 import Fastify from 'fastify';
 import { Server } from 'socket.io';
 import { SERVER_HOST, SERVER_PORT } from './config.js';
@@ -52,6 +53,19 @@ export function createServer(options: StateMachineOptions = {}): AppServer {
   };
 }
 
+function formatAddresses(address: string): string {
+  const port = new URL(address).port;
+  const urls = [`http://localhost:${port}`];
+  for (const list of Object.values(os.networkInterfaces())) {
+    for (const net of list ?? []) {
+      if (net.family === 'IPv4' && !net.internal) {
+        urls.push(`http://${net.address}:${port}`);
+      }
+    }
+  }
+  return urls.join('\n  ');
+}
+
 const isMainModule =
   import.meta.url === `file:///${process.argv[1]?.replace(/\\/g, '/')}`;
 
@@ -60,7 +74,7 @@ if (isMainModule) {
   app
     .start()
     .then((addr) => {
-      console.log(`Vila da Paz server running at ${addr}`);
+      console.log(`Vila da Paz server running:\n  ${formatAddresses(addr)}`);
     })
     .catch((err) => {
       console.error(err);
