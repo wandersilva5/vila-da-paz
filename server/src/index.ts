@@ -5,6 +5,7 @@ import { Server } from 'socket.io';
 import { SERVER_HOST, SERVER_PORT } from './config.js';
 import { RoomManager } from './rooms/roomManager.js';
 import { GameStateMachine, StateMachineOptions } from './game/stateMachine.js';
+import { registerLegalRoutes } from './legal.js';
 import { registerSocketHandlers } from './sockets/handlers.js';
 
 export interface AppServer {
@@ -29,6 +30,7 @@ export function createServer(options: StateMachineOptions = {}): AppServer {
   sm = new GameStateMachine(io, roomManager, options);
 
   registerSocketHandlers(io, roomManager, sm);
+  registerLegalRoutes(fastify);
 
   fastify.get('/health', async () => ({
     status: 'ok',
