@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/asset_catalog.dart';
+import '../../core/config.dart';
 import '../../core/theme.dart';
 import '../../data/game_controller.dart';
 import '../../shared/widgets/fog_overlay.dart';
@@ -55,21 +56,27 @@ class _HomeScreenState extends State<HomeScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Navegador (mesmo PC): http://localhost:3000\nEmulador Android: http://10.0.2.2:3000\nCelular no Wi-Fi: http://<IP-DO-PC>:3000',
-              style: TextStyle(fontSize: 12, color: AppColors.boneMuted),
+            Text(
+              'Padrão (nuvem): ${AppConfig.cloudApiUrl}\nLocal no PC: http://localhost:3000\nCelular no Wi-Fi: http://<IP-DO-PC>:3000',
+              style: const TextStyle(fontSize: 12, color: AppColors.boneMuted),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: urlCtrl,
               decoration: const InputDecoration(
                 labelText: 'URL do Servidor',
-                hintText: 'http://192.168.0.10:3000',
+                hintText: AppConfig.cloudApiUrl,
               ),
             ),
           ],
         ),
         actions: [
+          TextButton(
+            onPressed: () {
+              urlCtrl.text = AppConfig.defaultApiUrl;
+            },
+            child: const Text('Padrão'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: const Text('Cancelar'),
@@ -250,6 +257,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                             ],
                           ),
+                          if (ctrl.wakingServer) ...[
+                            const SizedBox(height: 12),
+                            const Text(
+                              'Acordando o servidor... isso pode levar até 1 minuto na primeira vez.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColors.amber,
+                              ),
+                            ),
+                          ],
                           const SizedBox(height: 20),
                           ElevatedButton(
                             onPressed: ctrl.busy

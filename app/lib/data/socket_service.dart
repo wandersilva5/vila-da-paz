@@ -29,7 +29,9 @@ class SocketService {
           .setTransports(['websocket'])
           .disableAutoConnect()
           .enableReconnection()
-          .setReconnectionAttempts(10)
+          .setReconnectionAttempts(60)
+          .setReconnectionDelay(1500)
+          .setReconnectionDelayMax(4000)
           .build(),
     );
 

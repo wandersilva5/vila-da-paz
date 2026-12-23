@@ -35,10 +35,15 @@ flutter pub get
 flutter run --dart-define=API_URL=http://<IP-DO-PC>:3000
 ```
 
-No emulador Android o padrão `http://10.0.2.2:3000` já aponta para o PC.
-Em aparelho físico, use o IP do PC na mesma rede Wi-Fi (ou o endereço público do servidor).
-No navegador (mesmo PC), o padrão é `http://localhost:3000`.
-O endereço do servidor também pode ser alterado na tela inicial do app.
+Por padrão o app aponta para o servidor na nuvem: **`https://vila-da-paz.onrender.com`** (Render, plano free — pode dormir após 15 min sem uso e levar ~1 min para acordar; o app avisa "Acordando o servidor...").
+O endereço pode ser alterado na tela inicial do app (ícone de servidor), inclusive para testar localmente: `http://localhost:3000` no navegador, `http://10.0.2.2:3000` no emulador Android ou `http://<IP-DO-PC>:3000` no celular na mesma rede Wi-Fi. O botão "Padrão" no diálogo volta para a nuvem.
+
+### Deploy do servidor (Render)
+
+- Serviço: `vila-da-paz` — https://dashboard.render.com/web/srv-dcltpfvlot8c738iamm0
+- Repositório: https://github.com/wandersilva5/vila-da-paz (branch `master`, root directory `server`)
+- Build: `npm install && npm run build` · Start: `npm start` · Health check: `/health`
+- Deploys automáticos a cada push em `master`.
 
 ### Web
 
@@ -48,7 +53,8 @@ flutter run -d chrome                 # desenvolvimento em http://localhost:<por
 flutter build web --release --no-web-resources-cdn
 # sirva app/build/web com qualquer servidor estático, ex.:
 python -m http.server 8080 --directory build/web
-# abra http://localhost:8080 (o servidor do jogo precisa estar rodando em :3000)
+# abra http://localhost:8080 (usa o servidor na nuvem por padrão; para usar o local:
+# flutter build web --release --no-web-resources-cdn --dart-define=API_URL=http://localhost:3000)
 ```
 
 ## Gerando o APK release

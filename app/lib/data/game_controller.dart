@@ -18,6 +18,7 @@ class GameController extends ChangeNotifier {
   bool _initialized = false;
   bool _busy = false;
   bool _connected = false;
+  bool _wakingServer = false;
   String _serverUrl = AppConfig.defaultApiUrl;
   String _savedName = '';
   String _savedAvatar = 'avatar_01';
@@ -42,6 +43,7 @@ class GameController extends ChangeNotifier {
   bool get initialized => _initialized;
   bool get busy => _busy;
   bool get connected => _connected;
+  bool get wakingServer => _wakingServer;
   String get serverUrl => _serverUrl;
   String get savedName => _savedName;
   String get savedAvatar => _savedAvatar;
@@ -114,6 +116,7 @@ class GameController extends ChangeNotifier {
     await _storage.saveServerUrl(clean);
     _socket.disconnect();
     _connected = false;
+    _wakingServer = false;
     notifyListeners();
   }
 
@@ -137,14 +140,31 @@ class GameController extends ChangeNotifier {
       onEvent: _handleSocketEvent,
     );
 
-    // Wait briefly for connection
-    for (var i = 0; i < 40; i++) {
-      if (_socket.isConnected) return;
-      await Future<void>.delayed(const Duration(milliseconds: 100));
+    // O servidor na nuvem (Render free) dorme sem tráfego e leva ~1 min
+    // para acordar; o socket reconecta sozinho enquanto esperamos.
+    var waited = Duration.zero;
+    const step = Duration(milliseconds: 250);
+    const maxWait = Duration(seconds: 90);
+    while (waited < maxWait) {
+      if (_socket.isConnected) {
+        if (_wakingServer) {
+          _wakingServer = false;
+          notifyListeners();
+        }
+        return;
+      }
+      await Future<void>.delayed(step);
+      waited += step;
+      if (!_wakingServer && waited >= const Duration(milliseconds: 2000)) {
+        _wakingServer = true;
+        notifyListeners();
+      }
     }
-    if (!_socket.isConnected) {
-      throw Exception('Não foi possível conectar ao servidor em $_serverUrl.');
-    }
+    _wakingServer = false;
+    notifyListeners();
+    throw Exception(
+      'Servidor não respondeu em $_serverUrl. Se ele estava dormindo, aguarde alguns segundos e tente de novo.',
+    );
   }
 
   void _handleSocketEvent(String event, dynamic data) {
