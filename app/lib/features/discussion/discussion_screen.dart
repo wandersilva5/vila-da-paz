@@ -186,6 +186,8 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                     players: room.players,
                     day: room.round,
                     maxItems: 8,
+                    onReport: (op) =>
+                        confirmReportOpinion(context, ctrl, op),
                   ),
                 ],
                 const SizedBox(height: 12),

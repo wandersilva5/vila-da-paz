@@ -4,6 +4,7 @@ import '../../core/config.dart';
 import '../../core/theme.dart';
 import '../../data/game_controller.dart';
 import '../../shared/widgets/fog_overlay.dart';
+import '../../shared/widgets/legal_links.dart';
 import '../../shared/widgets/scene_art.dart';
 import '../how_to_play/how_to_play_screen.dart';
 
@@ -300,6 +301,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ? 'Entrar na Vila'
                                     : 'Criar Sala'),
                           ),
+                          const SizedBox(height: 8),
+                          const LegalLinks(),
                         ],
                       ),
                     ),

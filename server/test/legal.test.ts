@@ -27,5 +27,9 @@ describe('legal pages', () => {
 
     const alias = await app.fastify.inject({ method: 'GET', url: '/privacy' });
     expect(alias.statusCode).toBe(200);
+
+    const deletion = await app.fastify.inject({ method: 'GET', url: '/exclusao' });
+    expect(deletion.statusCode).toBe(200);
+    expect(deletion.body).toContain('Exclusão de Dados');
   });
 });

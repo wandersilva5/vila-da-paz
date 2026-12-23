@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/theme.dart';
+import '../../shared/widgets/legal_links.dart';
 import '../../shared/widgets/scene_art.dart';
 
 class HowToPlayScreen extends StatefulWidget {
@@ -112,6 +113,7 @@ class _HowToPlayScreenState extends State<HowToPlayScreen> {
               },
             ),
           ),
+          const LegalLinks(),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 22),
             child: Row(

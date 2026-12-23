@@ -95,6 +95,7 @@ const homePage = layout(
     <ul>
       <li><a href="/privacidade">Política de Privacidade</a></li>
       <li><a href="/termos">Termos de Uso</a></li>
+      <li><a href="/exclusao">Exclusão de Dados</a></li>
       <li><a href="/health">Status do servidor</a></li>
     </ul>
   </div>`,
@@ -134,7 +135,21 @@ const privacyPage = layout(
   <p>Não usamos anúncios, rastreadores, ferramentas de analytics ou SDKs de terceiros para publicidade ou
   perfilamento. O app solicita apenas a permissão de acesso à internet.</p>
 
-  <h2>3. Como utilizamos as informações</h2>
+  <h2>3. Conteúdo enviado por jogadores e moderação</h2>
+  <p>As mensagens de acusação ou defesa são conteúdo enviado por você e ficam visíveis apenas para os
+  participantes da mesma sala. Para manter a comunidade segura:</p>
+  <ul>
+    <li>Mensagens passam por um filtro automático de palavras ofensivas, termos de ódio e ameaças antes de
+    serem publicadas; mensagens bloqueadas não são armazenadas nem exibidas.</li>
+    <li>Qualquer participante pode tocar no ícone de denúncia ao lado de uma mensagem para denunciá-la. A
+    mensagem denunciada é removida imediatamente da sala, sem necessidade de análise posterior.</li>
+    <li>Não mantemos um histórico separado das denúncias nem armazenamos o texto de mensagens bloqueadas.
+    Podemos registrar dados técnicos de segurança para coibir abusos.</li>
+    <li>Quem publicar conteúdo proibido ou usar as denúncias de forma abusiva pode ser removido da sala ou
+    impedido de usar o serviço.</li>
+  </ul>
+
+  <h2>4. Como utilizamos as informações</h2>
   <ul>
     <li>Criar e gerenciar salas, sortear papéis e conduzir a partida em tempo real.</li>
     <li>Permitir que você reconecte à sua sala e recupere o seu papel e as informações privadas da partida.</li>
@@ -143,12 +158,12 @@ const privacyPage = layout(
     <li>Cumprir obrigações legais aplicáveis.</li>
   </ul>
 
-  <h2>4. Base legal (LGPD)</h2>
+  <h2>5. Base legal (LGPD)</h2>
   <p>Tratamos as informações com base na execução do serviço solicitado por você (art. 7º, V, da Lei nº
   13.709/2018 — LGPD), no legítimo interesse para segurança e prevenção a abusos (art. 7º, IX) e, quando
   aplicável, em outras hipóteses legais.</p>
 
-  <h2>5. Compartilhamento</h2>
+  <h2>6. Compartilhamento</h2>
   <p>Não vendemos nem alugamos suas informações. As informações podem ser compartilhadas apenas:</p>
   <ul>
     <li>Com os demais participantes da mesma sala, no que diz respeito ao conteúdo público da partida
@@ -158,34 +173,35 @@ const privacyPage = layout(
     <li>Com autoridades competentes, quando houver obrigação legal ou ordem judicial.</li>
   </ul>
 
-  <h2>6. Retenção e exclusão</h2>
+  <h2>7. Retenção e exclusão</h2>
   <p>O estado das salas fica armazenado em memória no servidor e é descartado automaticamente após
   <strong>2 horas de inatividade</strong>, ou quando a sala é encerrada. O token e o apelido salvos no aparelho
   permanecem no armazenamento local até que você limpe os dados do aplicativo ou solicite a remoção. Para
   solicitar a exclusão de informações ou tirar dúvidas, escreva para
-  <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+  <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. Você também pode seguir as instruções da página de
+  <a href="/exclusao">exclusão de dados</a>.</p>
 
-  <h2>7. Segurança</h2>
+  <h2>8. Segurança</h2>
   <p>As conexões com o servidor em produção usam HTTPS/WSS (comunicação criptografada em trânsito). O acesso
   ao papel de cada jogador é enviado somente para o próprio jogador e não é incluído nas mensagens públicas
   da sala. Nenhum método de transmissão ou armazenamento é totalmente seguro, mas adotamos medidas razoáveis
   para proteger as informações.</p>
 
-  <h2>8. Crianças e adolescentes</h2>
+  <h2>9. Crianças e adolescentes</h2>
   <p>O Vila da Paz é destinado a maiores de 13 anos e não é direcionado a crianças menores de 13 anos. Não
   coletamos intencionalmente informações de crianças. Se um responsável acreditar que uma criança forneceu
   informações, entre em contato pelo e-mail acima para que possamos removê-las.</p>
 
-  <h2>9. Seus direitos</h2>
+  <h2>10. Seus direitos</h2>
   <p>Nos termos da LGPD, você pode solicitar confirmação de tratamento, acesso, correção, portabilidade,
   anonimização, eliminação de informações e informações sobre compartilhamento. Para exercer seus direitos,
   envie um pedido para <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
 
-  <h2>10. Alterações desta política</h2>
+  <h2>11. Alterações desta política</h2>
   <p>Podemos atualizar esta Política de Privacidade para refletir mudanças no jogo ou na legislação. A data de
   "Última atualização" no topo indica quando o documento foi revisado. Recomendamos consultá-lo periodicamente.</p>
 
-  <h2>11. Contato</h2>
+  <h2>12. Contato</h2>
   <p>Dúvidas sobre privacidade podem ser enviadas para
   <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. Veja também os
   <a href="/termos">Termos de Uso</a>.</p>`,
@@ -231,40 +247,97 @@ const termsPage = layout(
   exibi-los aos demais participantes da sua sala exclusivamente para operar a partida. As mensagens ficam
   visíveis apenas na sala e são descartadas com o encerramento ou a expiração da sala.</p>
 
-  <h2>5. Propriedade intelectual</h2>
+  <h2>5. Moderação de conteúdo e denúncias</h2>
+  <p>Não toleramos conteúdo ofensivo, discurso de ódio, assédio, ameaças ou qualquer violação destes Termos.
+  Implementamos as seguintes medidas:</p>
+  <ul>
+    <li><strong>Filtro automático:</strong> mensagens de acusação ou defesa passam por um filtro de palavras
+    ofensivas, termos de ódio e ameaças antes de serem publicadas. Mensagens bloqueadas não são exibidas e o
+    jogador é avisado para revisar o texto.</li>
+    <li><strong>Denúncia na tela:</strong> qualquer participante pode denunciar uma mensagem pelo ícone de
+    bandeira ao lado dela. A mensagem denunciada é removida imediatamente da praça e da votação.</li>
+    <li><strong>Medidas contra abuso:</strong> podemos remover jogadores ou impedir o acesso em caso de
+    reincidência, uso abusivo das denúncias ou violação destes Termos.</li>
+    <li><strong>Contato:</strong> para relatar problemas, solicitar revisão de uma remoção ou denunciar
+    conduta grave, escreva para <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</li>
+  </ul>
+
+  <h2>6. Propriedade intelectual</h2>
   <p>O nome Vila da Paz, suas histórias, personagens, artes, textos de narração, marcas, código e demais
   elementos do jogo pertencem aos seus respectivos criadores. Você não pode copiar, redistribuir, vender ou
   criar obras derivadas sem autorização, exceto para uso pessoal e não comercial do jogo.</p>
 
-  <h2>6. Disponibilidade do serviço</h2>
+  <h2>7. Disponibilidade do serviço</h2>
   <p>O jogo é fornecido "no estado em que se encontra". O servidor pode ficar temporariamente indisponível
   por manutenção, falhas técnicas, instabilidade da internet ou hibernação do plano gratuito de hospedagem.
   Não garantimos disponibilidade ininterrupta, ausência de erros ou preservação de partidas em andamento.
   Salas inativas são descartadas após 2 horas.</p>
 
-  <h2>7. Limitação de responsabilidade</h2>
+  <h2>8. Limitação de responsabilidade</h2>
   <p>Na máxima extensão permitida pela lei, não seremos responsáveis por danos indiretos, incidentais ou
   consequentes decorrentes do uso ou da impossibilidade de usar o jogo, incluindo perda de partidas,
   divergências entre jogadores ou conteúdo enviado por outros participantes. Nada nestes Termos afasta
   direitos garantidos ao consumidor pela legislação brasileira.</p>
 
-  <h2>8. Encerramento</h2>
+  <h2>9. Encerramento</h2>
   <p>Você pode deixar de usar o jogo a qualquer momento, sair da sala ou limpar os dados do aplicativo.
   Podemos suspender ou encerrar o acesso em caso de violação destes Termos ou para proteger o serviço e os
   demais jogadores.</p>
 
-  <h2>9. Alterações</h2>
+  <h2>10. Alterações</h2>
   <p>Podemos atualizar estes Termos de Uso. A data de "Última atualização" no topo indica a versão vigente.
   O uso contínuo do jogo após alterações representa concordância com os novos termos.</p>
 
-  <h2>10. Lei aplicável e foro</h2>
+  <h2>11. Lei aplicável e foro</h2>
   <p>Estes Termos são regidos pelas leis da República Federativa do Brasil, incluindo o Código de Defesa do
   Consumidor e a LGPD. Fica eleito o foro do domicílio do consumidor para dirimir eventuais controvérsias.</p>
 
-  <h2>11. Contato</h2>
+  <h2>12. Contato</h2>
   <p>Dúvidas sobre estes Termos podem ser enviadas para
   <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. Veja também a
   <a href="/privacidade">Política de Privacidade</a>.</p>`,
+);
+
+const deletionPage = layout(
+  'Exclusão de Dados',
+  `
+  <span class="tag">Privacidade</span>
+  <h1>Exclusão de Dados</h1>
+  <p class="meta">Última atualização: ${UPDATED_AT}</p>
+
+  <p>O Vila da Paz não exige criação de conta e mantém o mínimo de informações necessário para uma partida.
+  Veja como excluir seus dados:</p>
+
+  <h2>1. Dados no seu aparelho</h2>
+  <ul>
+    <li><strong>Apelido, avatar e token de reconexão:</strong> ficam no armazenamento local do aplicativo.
+    Para apagá-los, limpe os dados do app nas configurações do Android (Configurações → Apps → Vila da Paz →
+    Armazenamento → Limpar dados) ou desinstale o aplicativo.</li>
+    <li><strong>Sair da sala:</strong> ao sair de uma sala, você é removido dela; o token local pode ser
+    apagado ao limpar os dados do app.</li>
+  </ul>
+
+  <h2>2. Dados no servidor</h2>
+  <ul>
+    <li>O estado das salas (apelidos, avatares, papéis, mensagens, votos e resultados) fica apenas em memória
+    e é descartado automaticamente após <strong>2 horas de inatividade</strong> ou quando a sala é encerrada.</li>
+    <li>Mensagens denunciadas são removidas imediatamente da sala.</li>
+    <li>Mensagens bloqueadas pelo filtro automático não são armazenadas.</li>
+  </ul>
+
+  <h2>3. Solicitar exclusão ou esclarecimentos</h2>
+  <p>Se você quiser solicitar a exclusão de informações de uma sala ativa ou tirar dúvidas sobre seus dados,
+  envie um e-mail para <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> com:</p>
+  <ul>
+    <li>o código da sala (se ainda estiver ativa);</li>
+    <li>o apelido usado na partida; e</li>
+    <li>a data aproximada da partida.</li>
+  </ul>
+  <p>Responderemos em até 15 dias, conforme a LGPD. Como não há cadastro, não conseguimos localizar dados
+  antigos após a exclusão automática da sala.</p>
+
+  <p>Veja também a <a href="/privacidade">Política de Privacidade</a> e os
+  <a href="/termos">Termos de Uso</a>.</p>`,
 );
 
 export function registerLegalRoutes(fastify: FastifyInstance): void {
@@ -279,4 +352,6 @@ export function registerLegalRoutes(fastify: FastifyInstance): void {
   fastify.get('/privacy', sendPage(privacyPage));
   fastify.get('/termos', sendPage(termsPage));
   fastify.get('/terms', sendPage(termsPage));
+  fastify.get('/exclusao', sendPage(deletionPage));
+  fastify.get('/data-deletion', sendPage(deletionPage));
 }

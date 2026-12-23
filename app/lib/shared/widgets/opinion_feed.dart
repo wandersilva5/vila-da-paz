@@ -1,12 +1,60 @@
 import 'package:flutter/material.dart';
 import '../../core/theme.dart';
+import '../../data/game_controller.dart';
 import '../../data/models.dart';
+
+Future<void> confirmReportOpinion(
+  BuildContext context,
+  GameController controller,
+  OpinionModel opinion,
+) async {
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      backgroundColor: AppColors.surface,
+      title: const Text('Denunciar mensagem'),
+      content: const Text(
+        'Denunciar uma mensagem ofensiva, ameaçadora ou inadequada? '
+        'Ela será removida da praça imediatamente.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: const Text('Cancelar'),
+        ),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.bloodBright,
+            foregroundColor: AppColors.bone,
+          ),
+          onPressed: () => Navigator.pop(ctx, true),
+          child: const Text('Denunciar'),
+        ),
+      ],
+    ),
+  );
+  if (confirmed != true || !context.mounted) return;
+  final ok = await controller.reportOpinion(opinion.id);
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(
+        ok
+            ? 'Denúncia registrada. A mensagem foi removida da praça.'
+            : (controller.errorBanner ??
+                'Não foi possível registrar a denúncia.'),
+      ),
+    ),
+  );
+  if (!ok) controller.clearMessages();
+}
 
 class OpinionFeed extends StatelessWidget {
   final List<OpinionModel> opinions;
   final List<PublicPlayer> players;
   final int day;
   final int maxItems;
+  final void Function(OpinionModel opinion)? onReport;
 
   const OpinionFeed({
     super.key,
@@ -14,6 +62,7 @@ class OpinionFeed extends StatelessWidget {
     required this.players,
     required this.day,
     this.maxItems = 10,
+    this.onReport,
   });
 
   @override
@@ -49,7 +98,11 @@ class OpinionFeed extends StatelessWidget {
             for (final op in visible)
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
-                child: _OpinionTile(opinion: op, players: players),
+                child: _OpinionTile(
+                  opinion: op,
+                  players: players,
+                  onReport: onReport,
+                ),
               ),
             if (today.length > visible.length)
               Text(
@@ -68,8 +121,13 @@ class OpinionFeed extends StatelessWidget {
 class _OpinionTile extends StatelessWidget {
   final OpinionModel opinion;
   final List<PublicPlayer> players;
+  final void Function(OpinionModel opinion)? onReport;
 
-  const _OpinionTile({required this.opinion, required this.players});
+  const _OpinionTile({
+    required this.opinion,
+    required this.players,
+    this.onReport,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -106,6 +164,19 @@ class _OpinionTile extends StatelessWidget {
                 ),
           ),
         ),
+        if (hasLine && onReport != null)
+          IconButton(
+            tooltip: 'Denunciar mensagem',
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
+            icon: const Icon(
+              Icons.outlined_flag,
+              size: 16,
+              color: AppColors.boneMuted,
+            ),
+            onPressed: () => onReport!(opinion),
+          ),
       ],
     );
   }

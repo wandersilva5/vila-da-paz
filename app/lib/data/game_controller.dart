@@ -407,6 +407,17 @@ class GameController extends ChangeNotifier {
     return true;
   }
 
+  Future<bool> reportOpinion(String opinionId) async {
+    final res = await _socket.emitAck('day:reportOpinion', {
+      'opinionId': opinionId,
+    });
+    if (res['ok'] != true) {
+      _setAckError(res);
+      return false;
+    }
+    return true;
+  }
+
   Future<void> claimDetective() async {
     final res = await _socket.emitAck('day:claimDetective');
     if (res['ok'] != true) _setAckError(res);

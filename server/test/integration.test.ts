@@ -108,7 +108,7 @@ describe('integration Socket.IO', () => {
     let latestRoom: {
       phase?: string;
       prologueSlide?: number;
-      opinions?: Array<{ fromId: string; line?: string }>;
+      opinions?: Array<{ id: string; fromId: string; line?: string }>;
       players?: Array<{ id: string; isBot: boolean; alive: boolean }>;
     } | null = null;
     client.on('room:state', (s) => {
@@ -206,6 +206,17 @@ describe('integration Socket.IO', () => {
       client.on('game:opinion', handler);
     });
 
+    const blocked = await emitAck<{
+      ok: boolean;
+      error?: { code?: string };
+    }>(client, 'day:opinion', {
+      targetId: target.id,
+      type: 'distrust',
+      line: 'vai se fuder',
+    });
+    expect(blocked.ok).toBe(false);
+    expect(blocked.error?.code).toBe('MESSAGE_BLOCKED');
+
     const opinionRes = await emitAck<{ ok: boolean }>(client, 'day:opinion', {
       targetId: target.id,
       type: 'distrust',
@@ -216,11 +227,20 @@ describe('integration Socket.IO', () => {
     expect(opinion.targetId).toBe(target.id);
 
     await new Promise((r) => setTimeout(r, 30));
-    expect(
-      latestRoom?.opinions?.some(
-        (o) => o.fromId === createRes.playerId && o.line === 'Foi ele, eu vi!'
-      )
-    ).toBe(true);
+    const posted = latestRoom?.opinions?.find(
+      (o) => o.fromId === createRes.playerId && o.line === 'Foi ele, eu vi!'
+    );
+    expect(posted).toBeTruthy();
+
+    // Reporting removes the message from the public feed immediately.
+    const reportRes = await emitAck<{ ok: boolean }>(
+      client,
+      'day:reportOpinion',
+      { opinionId: posted!.id }
+    );
+    expect(reportRes.ok).toBe(true);
+    await new Promise((r) => setTimeout(r, 30));
+    expect(latestRoom?.opinions?.some((o) => o.id === posted!.id)).toBe(false);
   });
 
   it('6 humans create no bots and support token reconnection', async () => {

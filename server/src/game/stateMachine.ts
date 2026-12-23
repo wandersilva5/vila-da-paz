@@ -12,6 +12,7 @@ import {
   publicRoom,
 } from '../rooms/room.js';
 import { RoomError, RoomManager } from '../rooms/roomManager.js';
+import { isMessageAllowed } from '../moderation.js';
 import { assignRoles, getRoleCard, getRoleTitle, IntRng, RoleId } from './roles.js';
 import { buildNarration, NarrationPayload } from './narration.js';
 import {
@@ -465,6 +466,12 @@ export class GameStateMachine implements BotActionSink {
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, MAX_OPINION_LINE_LENGTH) || undefined;
+    if (cleanLine && !isMessageAllowed(cleanLine)) {
+      throw new RoomError(
+        'MESSAGE_BLOCKED',
+        'Mensagem não permitida. Revise o texto e tente novamente.'
+      );
+    }
     const opinion: Opinion = {
       id: `${room.round}_${actor.id}_${room.game.opinions.length + 1}`,
       fromId: actor.id,
@@ -482,6 +489,29 @@ export class GameStateMachine implements BotActionSink {
       type: opinion.type,
       line: opinion.line,
     });
+    this.emitRoomState(room);
+  }
+
+  reportOpinion(room: Room, playerId: string, opinionId: string): void {
+    if (room.phase !== 'DISCUSSION' && room.phase !== 'VOTE') {
+      throw new RoomError(
+        'INVALID_PHASE',
+        'Denúncias só podem ser feitas durante a discussão ou votação.'
+      );
+    }
+    if (!room.game) {
+      throw new RoomError('INVALID_PHASE', 'Partida não iniciada.');
+    }
+    const actor = room.players.find((p) => p.id === playerId);
+    if (!actor) {
+      throw new RoomError('PLAYER_NOT_FOUND', 'Jogador não encontrado.');
+    }
+    const index = room.game.opinions.findIndex((o) => o.id === opinionId);
+    if (index === -1) {
+      throw new RoomError('NOT_FOUND', 'Mensagem não encontrada.');
+    }
+    room.game.opinions.splice(index, 1);
+    room.lastActivity = Date.now();
     this.emitRoomState(room);
   }
 

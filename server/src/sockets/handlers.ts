@@ -36,6 +36,10 @@ const opinionSchema = z.object({
   line: z.string().trim().max(200).optional(),
 });
 
+const reportSchema = z.object({
+  opinionId: z.string().min(1),
+});
+
 const advanceSchema = z
   .object({
     direction: z.enum(['next', 'back']).optional(),
@@ -279,6 +283,18 @@ export function registerSocketHandlers(
         const { room, player } = requirePlayerInRoom(roomManager, socket);
         const { targetId, type, line } = opinionSchema.parse(rawPayload);
         sm.submitOpinion(room, player.id, targetId, type, line);
+        ack?.({ ok: true });
+      } catch (err) {
+        sendError(err, ack);
+      }
+    });
+
+    socket.on('day:reportOpinion', (rawPayload: unknown, ack?: AckFn) => {
+      if (!guardRate(ack)) return;
+      try {
+        const { room, player } = requirePlayerInRoom(roomManager, socket);
+        const { opinionId } = reportSchema.parse(rawPayload);
+        sm.reportOpinion(room, player.id, opinionId);
         ack?.({ ok: true });
       } catch (err) {
         sendError(err, ack);

@@ -5,6 +5,10 @@ class AppConfig {
 
   static const String cloudApiUrl = 'https://vila-da-paz.onrender.com';
 
+  static const String termsUrl = '$cloudApiUrl/termos';
+  static const String privacyUrl = '$cloudApiUrl/privacidade';
+  static const String dataDeletionUrl = '$cloudApiUrl/exclusao';
+
   static String get defaultApiUrl {
     if (_envApiUrl.isNotEmpty) return _envApiUrl;
     return cloudApiUrl;
